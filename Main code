@@ -1,0 +1,120 @@
+import java.util.Random;
+import java.util.Scanner;
+public class Main28 {
+    static Scanner scanner = new Scanner(System.in); // Accepting user input
+    // static - is accessable throughout the entire program
+
+    public static void main(String[] args) {
+        // Java banking program for beginners
+
+
+        // 1. Declare variables
+
+
+        double balance = 0.00;
+        boolean isRunning = true;
+        int choice;
+
+        while (isRunning) { // Ensuring the program is continuing to run until user exits
+
+
+            // 2. Display Menu
+            System.out.println("****************");
+            System.out.println("BANKING PROGRAM");
+            System.out.println("****************");
+            System.out.println("1. Show Balance");
+            System.out.println("2. Deposit");
+            System.out.println("3. Withdraw");
+            System.out.println("4. Exit");
+            System.out.println("****************");
+
+            // 3. Get & Process user's choice
+
+            System.out.print("Enter your choice (1-4): ");
+            choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1 -> showBalance(balance);
+                case 2 -> balance += deposit();
+                // +=  means balance plus the deposit equals the balance.
+                // e.g. x = x + 5 would be x += 5
+                // similar to -=
+                case 3 -> balance -= withdraw(balance);
+                case 4 -> isRunning = false;
+                default -> System.out.println("Invalid choice");
+            }
+
+        }
+        // 7. Exit message
+        // Letting the user know that they have exited the program
+        System.out.println("***************************");
+        System.out.println("Thank you! Have a nice day!");
+        System.out.println("***************************");
+
+        scanner.close();
+    }
+
+    // 4. showBalance()
+
+    static void showBalance(double balance) {
+        //static - as the main method is
+        // void - no return type
+        // () - parameters - when the method is called, it has to be called
+        System.out.println("****************");
+        System.out.printf("$%.2f\n", balance);
+        // f to display a double
+        // \n - new line character
+        // .2 - displaying 2 digits after the decimal point
+
+
+    }
+
+
+    // 5. deposit()
+
+    static double deposit() {
+        /* if the method is valid, it is going to be called when the choice is called;
+         added to the balance. */
+        double amount;
+        System.out.print("Enter an amount to be deposited: ");
+        amount = scanner.nextDouble();
+
+
+        if (0 > amount) {
+            System.out.println("Amount can't be negative");
+            return 0;
+
+        } else {
+            return amount;
+            // can remove the println statement and refer to the method in the switch method.
+        }
+    }
+
+
+    // 6. withdraw()
+
+    static double withdraw(double balance) {
+        double amount;
+        System.out.print("Enter amount to be withdrawn: ");
+        amount = scanner.nextDouble(); // to accept a double
+
+        if (amount > balance) {
+            System.out.println("Insufficient funds");
+            return 0;
+        }
+        else if (amount < 0) {
+            System.out.println("Amount can't be negative");
+            return 0;
+
+
+        } else {
+            return amount;
+        }
+    }
+}
+
+
+
+
+
+
