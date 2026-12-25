@@ -1,8 +1,8 @@
 import java.util.Random;
 import java.util.Scanner;
-public class Main28 {
+public class Main {
     static Scanner scanner = new Scanner(System.in); // Accepting user input
-    // static - is accessable throughout the entire program
+    // static - is accessible throughout the entire program
 
     public static void main(String[] args) {
         // Java banking program for beginners
